@@ -1,0 +1,79 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1gdsignalrgw01"]
+
+[ext_resource type="Script" path="res://scenes/guess_word/guess_word.gd" id="1_gw"]
+
+[node name="GuessWord" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gw")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="VBox"]
+layout_mode = 2
+text = "Guess the Word"
+horizontal_alignment = 1
+
+[node name="MaskLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "_ _ _ _ _"
+horizontal_alignment = 1
+
+[node name="GuessedLabel" type="Label" parent="VBox"]
+layout_mode = 2
+text = "Guessed: —"
+horizontal_alignment = 1
+
+[node name="WrongLabel" type="Label" parent="VBox"]
+layout_mode = 2
+text = "Wrong: 0 / 6"
+horizontal_alignment = 1
+
+[node name="RevealLabel" type="Label" parent="VBox"]
+layout_mode = 2
+text = ""
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="VBox"]
+layout_mode = 2
+text = "Not connected."
+horizontal_alignment = 1
+
+[node name="GuessRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="LetterInput" type="LineEdit" parent="VBox/GuessRow"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+max_length = 1
+placeholder_text = "?"
+alignment = 1
+
+[node name="GuessButton" type="Button" parent="VBox/GuessRow"]
+layout_mode = 2
+text = "Guess"
+
+[node name="NewGameButton" type="Button" parent="VBox"]
+layout_mode = 2
+text = "New Game"
+
+[node name="BackButton" type="Button" parent="VBox"]
+layout_mode = 2
+text = "← Back to menu"

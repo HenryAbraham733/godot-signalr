@@ -1,0 +1,67 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1gdsignalrchat01"]
+
+[ext_resource type="Script" path="res://scenes/chat_room/chat_room.gd" id="1_chat"]
+
+[node name="ChatRoom" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_chat")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="VBox"]
+layout_mode = 2
+text = "Chat Room"
+
+[node name="StatusLabel" type="Label" parent="VBox"]
+layout_mode = 2
+text = "Not connected."
+
+[node name="JoinRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="UsernameInput" type="LineEdit" parent="VBox/JoinRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Username"
+
+[node name="JoinButton" type="Button" parent="VBox/JoinRow"]
+layout_mode = 2
+text = "Join"
+
+[node name="MessagesLog" type="RichTextLabel" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+
+[node name="SendRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+
+[node name="MessageInput" type="LineEdit" parent="VBox/SendRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Type a message and press Enter"
+
+[node name="SendButton" type="Button" parent="VBox/SendRow"]
+layout_mode = 2
+text = "Send"
+
+[node name="BackButton" type="Button" parent="VBox"]
+layout_mode = 2
+text = "← Back to menu"

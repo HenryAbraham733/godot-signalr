@@ -1,0 +1,63 @@
+[gd_scene load_steps=2 format=3 uid="uid://dnitv7fqv4w5y"]
+
+[ext_resource type="Script" path="res://scenes/main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="CenterContainer/VBox"]
+layout_mode = 2
+text = "GDSignalR Demos"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterContainer/VBox"]
+layout_mode = 2
+text = "Pick a demo. Make sure the matching server is running."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HSep" type="HSeparator" parent="CenterContainer/VBox"]
+layout_mode = 2
+
+[node name="ChatRoomBtn" type="Button" parent="CenterContainer/VBox"]
+layout_mode = 2
+text = "Chat Room"
+
+[node name="GuessWordBtn" type="Button" parent="CenterContainer/VBox"]
+layout_mode = 2
+text = "Guess the Word"
+
+[node name="LoginRegisterBtn" type="Button" parent="CenterContainer/VBox"]
+layout_mode = 2
+text = "Login / Register"
+
+[node name="HSep2" type="HSeparator" parent="CenterContainer/VBox"]
+layout_mode = 2
+
+[node name="QuitBtn" type="Button" parent="CenterContainer/VBox"]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="CenterContainer/VBox/ChatRoomBtn" to="." method="_on_chat_room_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/GuessWordBtn" to="." method="_on_guess_word_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/LoginRegisterBtn" to="." method="_on_login_register_pressed"]
+[connection signal="pressed" from="CenterContainer/VBox/QuitBtn" to="." method="_on_quit_pressed"]
